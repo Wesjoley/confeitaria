@@ -1,0 +1,99 @@
+/* Custom Styles for Confeitaria */
+html { 
+    scroll-behavior: smooth; 
+    scroll-padding-top: 80px; 
+}
+
+body {
+    overflow-x: hidden; 
+}
+
+/* Scrollbar Customizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #fffdfa; 
+}
+::-webkit-scrollbar-thumb {
+    background: #fad1d9; 
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #e07a8c; 
+}
+
+/* Animações de Entrada (Scroll) */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+
+/* Carousel Logic CSS */
+.carousel-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    touch-action: pan-y;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 100%;
+    will-change: transform;
+}
+.carousel-track.is-dragging {
+    transition: none; 
+    cursor: grabbing;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    flex: 0 0 100%;
+    padding: 0 0.5rem;
+    user-select: none;
+}
+.carousel-slide img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1.5rem;
+    pointer-events: none; 
+}
+
+/* Interactive Cards */
+.treatment-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.treatment-card:hover {
+    transform: translateY(-6px);
+}
+.treatment-card.selected {
+    border: 2px solid #e07a8c;
+    box-shadow: 0 10px 25px rgba(224, 122, 140, 0.2);
+    transform: translateY(-4px) scale(1.02);
+    background-color: #fffafb; 
+}
+
+/* Validação de Formulário */
+.input-error {
+    border-color: #ef4444 !important; 
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
